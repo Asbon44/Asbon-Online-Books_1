@@ -1,0 +1,510 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-gold: #d4af37;
+    --primary-gold-light: #f3e5ab;
+    --primary-gold-dark: #aa8c2c;
+    --bg-color: #f8f9fa;
+    --text-color: #333333;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(212, 175, 55, 0.3);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+.dark-reader {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --glass-bg: rgba(30, 30, 30, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 16px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    color: var(--primary-gold);
+    font-size: 3.5rem; /* Increased size */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    line-height: 1.1;
+}
+
+.sub-logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--primary-gold-dark);
+    font-weight: 400;
+}
+
+/* Brand Logo SVG Styles */
+.brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.dashboard-brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.brand-logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 6px rgba(212, 175, 55, 0.3));
+}
+
+.brand-logo.sm {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0;
+}
+
+/* Typography */
+h1, h2, h3 { font-family: var(--font-heading); }
+.subtitle { font-family: var(--font-body); font-size: 1.2rem; color: #666; font-weight: 300; vertical-align: middle; }
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Auth Section */
+#auth-section {
+    max-width: 400px;
+    margin: 10vh auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.auth-tabs {
+    display: flex;
+    margin: 1.5rem 0;
+    border-bottom: 2px solid var(--primary-gold-light);
+}
+
+.auth-tabs button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: var(--font-body);
+    color: #666;
+}
+
+.auth-tabs button.active {
+    color: var(--primary-gold-dark);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-gold);
+    margin-bottom: -2px;
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    outline: none;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.input-group input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 2px var(--primary-gold-light);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--primary-gold-dark);
+    border: 1px solid var(--primary-gold);
+    width: auto;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-gold-light);
+    color: var(--text-color);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+.btn-icon:hover { transform: scale(1.1); }
+
+/* Dashboard Header */
+header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-brand .logo {
+    font-size: 2.5rem;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Navigation */
+.dashboard-content {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.glass-nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.nav-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #fff;
+}
+
+.nav-btn.active {
+    background: var(--primary-gold);
+    color: white;
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Book Grid */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.book-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
+}
+
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    background: linear-gradient(135deg, #fff, #fdfbfb);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    font-family: var(--font-heading);
+    color: var(--primary-gold-dark);
+    padding: 1rem;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.book-info {
+    flex-grow: 1;
+}
+
+.book-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.book-author {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.read-btn {
+    background: var(--primary-gold);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.read-btn:hover {
+    background: var(--primary-gold-dark);
+}
+
+.fav-btn {
+    background: none;
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.fav-btn.favorited {
+    color: #ff4757;
+    border-color: #ff4757;
+}
+
+/* Reader Section */
+.reader-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    background: var(--bg-color); /* Matches theme */
+}
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+}
+
+.book-text-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    color: var(--text-color);
+}
+
+.loading {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--primary-gold-dark);
+    font-style: italic;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Emulated Text Style for PDF Extraction */
+.pdf-page-text {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--glass-border);
+    white-space: pre-wrap;
+    text-align: justify;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .dashboard-brand .logo {
+        font-size: 2rem;
+    }
+    
+    .brand-logo.sm {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Make the reader header compact on mobile rather than towering */
+    .reader-header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 0.5rem 1rem;
+        gap: 5px;
+        justify-content: space-between;
+    }
+    
+    #reader-title {
+        font-size: 1.1rem;
+        width: 100%;
+        order: 4; /* push to bottom row */
+        text-align: center;
+        margin-top: 5px;
+    }
+    
+    .sm-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+    
+    .book-text-content {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 2.5rem; /* Scale down main auth logo for tiny screens */
+    }
+    
+    .sub-logo {
+        font-size: 1.2rem;
+    }
+    
+    .brand-logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    #auth-section {
+        margin: 5vh auto;
+        padding: 1.5rem;
+        width: 92%;
+    }
+
+    .nav-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .book-title { font-size: 0.95rem; }
+    .book-author { font-size: 0.8rem; }
+    
+    .card-actions {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .read-btn {
+        margin-right: 0;
+        width: 100%;
+    }
+}

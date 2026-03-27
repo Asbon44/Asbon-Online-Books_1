@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asbon Reading Books</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Section -->
+        <section id="auth-section" class="glass-panel">
+            <div class="auth-container">
+                <div class="brand-header auth-brand">
+                    <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3e5ab" />
+                                <stop offset="50%" stop-color="#d4af37" />
+                                <stop offset="100%" stop-color="#aa8c2c" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stylized A Book -->
+                        <path d="M50 15 L20 80 L35 80 L42 63 L58 63 L65 80 L80 80 Z" fill="url(#gold-grad)"/>
+                        <path d="M50 35 L45 50 L55 50 Z" fill="#fff" opacity="0.8"/>
+                        <path d="M25 85 Q50 95 75 85 L75 90 Q50 100 25 90 Z" fill="url(#gold-grad)"/>
+                    </svg>
+                    <h1 class="logo">Asbon</h1>
+                    <h2 class="sub-logo">Reading Books</h2>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
+                    <button id="tab-register" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuth(event)">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="auth-submit-btn">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="hidden">
+            <header>
+                <div class="header-content">
+                    <div class="brand-header dashboard-brand">
+                        <svg class="brand-logo sm" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 15 L20 80 L35 80 L42 63 L58 63 L65 80 L80 80 Z" fill="url(#gold-grad)"/>
+                            <path d="M50 35 L45 50 L55 50 Z" fill="#fff" opacity="0.8"/>
+                            <path d="M25 85 Q50 95 75 85 L75 90 Q50 100 25 90 Z" fill="url(#gold-grad)"/>
+                        </svg>
+                        <h1 class="logo">Asbon <span class="subtitle">Reading Books</span></h1>
+                    </div>
+                    <div class="user-controls">
+                        <span id="welcome-msg"></span>
+                        <button onclick="logout()" class="btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <!-- Navigation -->
+                <nav class="glass-nav">
+                    <button class="nav-btn active" onclick="showSection('all-books')">All Books</button>
+                    <button class="nav-btn" onclick="showSection('new-arrivals')">New Arrivals</button>
+                    <button class="nav-btn" onclick="showSection('favorites')">Favorites</button>
+                    <button class="nav-btn" onclick="showSection('records')">Reading Records</button>
+                </nav>
+
+                <!-- Book Lists -->
+                <div id="all-books" class="book-grid active-section"></div>
+                <div id="new-arrivals" class="book-grid hidden"></div>
+                <div id="favorites" class="book-grid hidden"></div>
+                <div id="records" class="book-grid hidden"></div>
+            </main>
+        </section>
+
+        <!-- Reader Section -->
+        <section id="reader-section" class="hidden glass-panel reader-panel">
+            <div class="reader-header">
+                <button onclick="closeReader()" class="btn-secondary sm-btn">&larr; Back</button>
+                <h2 id="reader-title">Book Title</h2>
+                
+                <div class="reader-pagination">
+                    <button onclick="prevPage()" id="btn-prev" class="btn-secondary sm-btn">Prev</button>
+                    <span id="page-indicator" style="font-weight: 600; font-size: 0.9rem;">Ready</span>
+                    <button onclick="nextPage()" id="btn-next" class="btn-secondary sm-btn">Next</button>
+                </div>
+
+                <div class="reader-controls" style="display: flex; gap: 5px; align-items: center;">
+                    <button onclick="toggleTheme()" class="btn-icon">🌓</button>
+                    <button onclick="toggleFavoriteCurrent()" id="btn-reader-fav" class="btn-icon">🤍</button>
+                </div>
+            </div>
+            
+            <div id="text-container" class="book-text-content" style="display: flex; flex-direction: column; align-items: center; background: var(--bg-color);">
+                <div id="loadingIndicator" class="loading">Loading book engine...</div>
+                <div id="pdf-render-container" style="width: 100%; display: flex; justify-content: center; align-items: center; padding-top: 20px;">
+                    <canvas id="pdf-canvas" style="max-width: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.15); border-radius: 4px;"></canvas>
+                </div>
+                <!-- Fallback container for Security blocked local files -->
+                <div id="textContent" style="width: 100%;"></div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
